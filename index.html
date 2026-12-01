@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ujian Online SD — Bahasa Indonesia Kelas IV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Decorative Floating Shapes -->
+  <div class="bg-decorations" aria-hidden="true">
+    <span class="shape shape-1"></span>
+    <span class="shape shape-2"></span>
+    <span class="shape shape-3"></span>
+  </div>
+
+  <!-- =========================================================
+       VIEW 1: LANDING PAGE (HALAMAN AWAL)
+  ========================================================= -->
+  <main id="landing-view" class="view active">
+    <div class="container landing-container">
+      <div class="landing-card">
+        <div class="landing-grid">
+          <!-- Left / Top Hero Info -->
+          <div class="landing-hero">
+            <div class="badge-pill">
+              <span class="badge-icon">📚</span>
+              <span>Kurikulum Merdeka • SD / MI</span>
+            </div>
+
+            <div class="hero-illustration">
+              <img src="assets/icons/hero-edu.svg" alt="Ilustrasi Ujian Online SD" width="210" height="175" />
+            </div>
+
+            <h1 class="main-title">UJIAN ONLINE</h1>
+            <p class="sub-title">Selamat Datang, Pejuang Prestasi! 🌟</p>
+
+            <div class="subject-banner">
+              <div class="subject-label">Mata Pelajaran</div>
+              <div class="subject-name" id="landing-subject">Bahasa Indonesia — Kelas IV</div>
+            </div>
+
+            <div class="info-chips">
+              <div class="info-chip chip-blue">
+                <span class="chip-icon">📝</span>
+                <div>
+                  <strong>20 SOAL</strong>
+                  <small>Beragam Tipe Soal</small>
+                </div>
+              </div>
+              <div class="info-chip chip-yellow">
+                <span class="chip-icon">⏱️</span>
+                <div>
+                  <strong>30 MENIT</strong>
+                  <small>Waktu Pengerjaan</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right / Bottom Form & Rules -->
+          <div class="landing-form-panel">
+            <div class="rules-box">
+              <h2>📌 Petunjuk Singkat Ujian</h2>
+              <ul>
+                <li>Isi <strong>Nama Lengkap</strong> dan <strong>Kelas</strong> sebelum memulai.</li>
+                <li>Timer <strong>30 menit</strong> otomatis berjalan saat tombol <em>Mulai Ujian</em> ditekan.</li>
+                <li>Jawaban tersimpan otomatis. Periksa semua nomor sebelum selesai.</li>
+                <li>Jika waktu habis, ujian otomatis ditutup dan langsung dinilai.</li>
+              </ul>
+            </div>
+
+            <form id="start-exam-form" novalidate>
+              <div class="form-group">
+                <label for="student-name">Nama Peserta Didik <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <span class="input-icon">✏️</span>
+                  <input
+                    type="text"
+                    id="student-name"
+                    name="studentName"
+                    placeholder="Contoh: Budi Santoso"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <p class="error-msg" id="name-error" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="student-class">Kelas <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <span class="input-icon">🏫</span>
+                  <input
+                    type="text"
+                    id="student-class"
+                    name="studentClass"
+                    placeholder="Contoh: IV-A"
+                    value="IV (Empat)"
+                    required
+                  />
+                </div>
+                <p class="error-msg" id="class-error" role="alert"></p>
+              </div>
+
+              <button type="submit" id="btn-start-exam" class="btn btn-primary btn-lg btn-block">
+                <span>🚀 MULAI UJIAN</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: EXAM PAGE (HALAMAN PENGERJAAN SOAL)
+  ========================================================= -->
+  <section id="exam-view" class="view" aria-label="Halaman Pengerjaan Ujian">
+    <!-- Sticky Header -->
+    <header class="exam-header">
+      <div class="container exam-header-inner">
+        <div class="student-meta">
+          <div class="meta-badge">📖 <span id="header-subject">Bahasa Indonesia</span></div>
+          <div class="meta-student">
+            <strong id="header-student-name">Peserta</strong>
+            <span id="header-student-class">Kelas IV</span>
+          </div>
+        </div>
+
+        <div class="timer-box" id="timer-box" aria-live="polite">
+          <span class="timer-icon">⏳</span>
+          <div class="timer-content">
+            <small>Sisa Waktu</small>
+            <span id="timer-display" class="timer-digits">00 : 30 : 00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrapper">
+        <div class="container progress-info">
+          <span>Soal <strong id="current-q-label">1</strong> dari <strong>20</strong></span>
+          <span>Terjawab: <strong id="header-answered-count">0</strong> / 20</span>
+        </div>
+        <div class="progress-track">
+          <div id="exam-progress-fill" class="progress-fill" style="width: 5%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Alert Banner for 5-min & 1-min Warning -->
+    <div id="time-warning-banner" class="time-warning-banner hidden" role="alert">
+      <span id="time-warning-text">⚠️ Perhatian! Sisa waktu tinggal 5 menit lagi!</span>
+      <button type="button" id="close-warning-btn" class="close-warning" aria-label="Tutup peringatan">✕</button>
+    </div>
+
+    <!-- Main Exam Workspace -->
+    <div class="container exam-workspace">
+      <!-- Question Card Area -->
+      <div class="question-area">
+        <article class="question-card" id="question-card">
+          <div class="question-top-bar">
+            <span class="q-number-badge" id="q-number-badge">Soal No. 1</span>
+            <span class="q-type-badge" id="q-type-badge">Pilihan Ganda</span>
+          </div>
+
+          <!-- Optional Image Illustration -->
+          <figure id="q-image-box" class="q-image-box hidden">
+            <img id="q-image" src="" alt="Ilustrasi Pendukung Soal" />
+            <figcaption id="q-image-caption"></figcaption>
+          </figure>
+
+          <!-- Optional Reading Passage -->
+          <div id="q-passage-box" class="q-passage-box hidden">
+            <div id="q-passage-title" class="q-passage-title"></div>
+            <div id="q-passage-text" class="q-passage-text"></div>
+          </div>
+
+          <!-- Optional Data Table (Soal 16) -->
+          <div id="q-table-box" class="q-table-box hidden"></div>
+
+          <!-- Question Text -->
+          <h2 id="q-question-text" class="q-question-text">Memuat pertanyaan...</h2>
+
+          <!-- Interactive Answer Container -->
+          <div id="q-answer-container" class="q-answer-container"></div>
+
+          <!-- Saved Status Indicator -->
+          <div class="answer-save-indicator" id="save-indicator">
+            <span class="dot"></span>
+            <span id="save-indicator-text">Belum dijawab</span>
+          </div>
+        </article>
+
+        <!-- Prev / Next Navigation Buttons -->
+        <div class="question-nav-buttons">
+          <button type="button" id="btn-prev" class="btn btn-secondary">
+            ⬅️ SEBELUMNYA
+          </button>
+          <button type="button" id="btn-next" class="btn btn-primary">
+            SELANJUTNYA ➡️
+          </button>
+        </div>
+      </div>
+
+      <!-- Sidebar: Navigation Grid & Status -->
+      <aside class="exam-sidebar">
+        <div class="sidebar-card">
+          <h3 class="sidebar-title">🧭 Navigasi Soal</h3>
+
+          <div class="status-summary-grid">
+            <div class="stat-pill stat-total">
+              <span class="stat-num">20</span>
+              <span class="stat-lbl">Total Soal</span>
+            </div>
+            <div class="stat-pill stat-done">
+              <span class="stat-num" id="stat-answered">0</span>
+              <span class="stat-lbl">Dijawab</span>
+            </div>
+            <div class="stat-pill stat-empty">
+              <span class="stat-num" id="stat-unanswered">20</span>
+              <span class="stat-lbl">Belum</span>
+            </div>
+          </div>
+
+          <div class="nav-legend">
+            <span><i class="legend-dot active"></i> Aktif</span>
+            <span><i class="legend-dot answered"></i> Dijawab</span>
+            <span><i class="legend-dot empty"></i> Belum</span>
+          </div>
+
+          <div id="question-grid" class="question-grid" role="navigation" aria-label="Nomor Soal 1 sampai 20">
+            <!-- Buttons 1-20 rendered by JS -->
+          </div>
+
+          <button type="button" id="btn-finish-exam" class="btn btn-success btn-block finish-btn">
+            🏁 SELESAI UJIAN
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: RESULT & REVIEW PAGE (HALAMAN HASIL UJIAN)
+  ========================================================= -->
+  <section id="result-view" class="view" aria-label="Halaman Hasil Ujian">
+    <div class="container result-container">
+      <!-- Score Hero Card -->
+      <div class="result-hero-card">
+        <div class="trophy-badge">🏆</div>
+        <h1 class="result-heading">HASIL UJIAN ONLINE</h1>
+        <p id="result-greeting" class="result-greeting">Hebat! Kamu telah menyelesaikan ujian dengan baik.</p>
+
+        <div class="score-display-box">
+          <span class="score-label">NILAI AKHIR</span>
+          <div class="score-value">
+            <span id="final-score-num">0</span>
+            <small>/ 100</small>
+          </div>
+          <span id="exam-status-badge" class="status-badge">SELESAI</span>
+        </div>
+
+        <!-- Identity Summary -->
+        <div class="result-identity-grid">
+          <div class="id-item">
+            <small>Nama Peserta</small>
+            <strong id="res-name">-</strong>
+          </div>
+          <div class="id-item">
+            <small>Kelas</small>
+            <strong id="res-class">-</strong>
+          </div>
+          <div class="id-item">
+            <small>Mata Pelajaran</small>
+            <strong id="res-subject">Bahasa Indonesia</strong>
+          </div>
+          <div class="id-item">
+            <small>Waktu Pengerjaan</small>
+            <strong id="res-duration">-</strong>
+          </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="result-stats-cards">
+          <div class="r-stat-card card-green">
+            <span class="r-stat-icon">✅</span>
+            <strong id="res-correct">0</strong>
+            <span>Jawaban Benar</span>
+          </div>
+          <div class="r-stat-card card-red">
+            <span class="r-stat-icon">❌</span>
+            <strong id="res-wrong">0</strong>
+            <span>Jawaban Salah</span>
+          </div>
+          <div class="r-stat-card card-gray">
+            <span class="r-stat-icon">⚪</span>
+            <strong id="res-empty">0</strong>
+            <span>Tidak Dijawab</span>
+          </div>
+          <div class="r-stat-card card-blue">
+            <span class="r-stat-icon">📊</span>
+            <strong>20</strong>
+            <span>Jumlah Soal</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="result-actions no-print">
+          <button type="button" id="btn-print-result" class="btn btn-primary">
+            🖨️ CETAK HASIL UJIAN
+          </button>
+          <a href="#review-section" class="btn btn-warning">
+            🔍 LIHAT KOREKSI & PEMBAHASAN
+          </a>
+          <button type="button" id="btn-back-home" class="btn btn-secondary">
+            🏠 KEMBALI KE BERANDA
+          </button>
+        </div>
+      </div>
+
+      <!-- Review & Explanation Section -->
+      <div id="review-section" class="review-section">
+        <div class="review-header">
+          <h2>📋 Koreksi Jawaban & Pembahasan Lengkap (No. 1 – 20)</h2>
+          <p>Pelajari kembali setiap soal dan pembahasannya agar makin pintar!</p>
+        </div>
+        <div id="review-list" class="review-list">
+          <!-- 20 Review cards generated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODAL: KONFIRMASI SELESAI UJIAN
+  ========================================================= -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-icon">🎯</div>
+      <h2 id="modal-title">Selesaikan Ujian Sekarang?</h2>
+      <p class="modal-desc">Pastikan kamu sudah memeriksa semua jawaban sebelum mengakhiri ujian.</p>
+
+      <div class="modal-stats">
+        <div class="m-stat m-done">
+          <strong id="modal-answered">0</strong>
+          <span>Sudah Dijawab</span>
+        </div>
+        <div class="m-stat m-empty">
+          <strong id="modal-unanswered">20</strong>
+          <span>Belum Dijawab</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-modal-cancel" class="btn btn-secondary">
+          🔙 KEMBALI MENGERJAKAN
+        </button>
+        <button type="button" id="btn-modal-confirm" class="btn btn-success">
+          ✅ SELESAI UJIAN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: KONFIRMASI RESET / KEMBALI KE BERANDA
+  ========================================================= -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-card">
+      <div class="modal-icon">🔄</div>
+      <h2 id="reset-modal-title">Kembali ke Beranda?</h2>
+      <p class="modal-desc">Hasil ujianmu sudah tersimpan. Jika kamu kembali ke beranda untuk peserta baru, sesi ujian sebelumnya akan direset.</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-reset-cancel" class="btn btn-secondary">
+          BATAL
+        </button>
+        <button type="button" id="btn-reset-confirm" class="btn btn-primary">
+          YA, KE BERANDA
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
